@@ -1,5 +1,11 @@
 local k = require("config.utils")
 
+-- Word nav
+k.nmap("w", "<cmd>lua require('spider').motion('w')<cr>", "Next word")
+k.nmap("b", "<cmd>lua require('spider').motion('b')<cr>", "Prev word")
+k.nmap("e", "<cmd>lua require('spider').motion('e')<cr>", "Next word end")
+k.nmap("ge", "<cmd>lua require('spider').motion('ge')<cr>", "Prev word end")
+
 -- Basics
 k.nmap("<leader>w", "<cmd>w<cr>", "Save")
 k.nmap("<leader>qq", "<cmd>qa!<cr>", "Quit all")
@@ -9,6 +15,10 @@ k.nmap("<leader>h", "<cmd>nohlsearch<cr>", "Clear highlights")
 -- Quick normal mode
 k.imap("ii", "<ESC>", "Quick exit insert")
 k.vmap("ii", "<ESC>", "Quick exit visual")
+
+-- Move Block (persistent)
+k.vmap("J", ":m '>+1<CR>gv=gv", "Move block down")
+k.vmap("K", ":m '<-2<CR>gv=gv", "Move block up")
 
 -- Window nav
 k.nmap("<C-h>", "<C-w>h", "Window left")
@@ -43,6 +53,10 @@ k.nmap("<leader>ld", "<cmd>lua vim.lsp.buf.definition()<cr>", "Definition")
 k.nmap("<leader>li", "<cmd>lua vim.lsp.buf.implementation()<cr>", "Implementation")
 k.nmap("<leader>lr", "<cmd>lua vim.lsp.buf.rename()<cr>", "Rename")
 k.nmap("<leader>lh", "<cmd>lua vim.lsp.buf.hover()<cr>", "Hover")
+
+-- LSP actions
+k.nmap("<leader>ca", "<cmd>lua vim.lsp.buf.code_action()<cr>", "Code actions")
+k.nmap("<leader>cl", "<cmd>lua vim.lsp.codelens.run()<cr>", "Code lens")
 
 -- Noice (message history / last message)
 k.nmap("<leader>sn", "<cmd>Noice history<cr>", "Noice history")
